@@ -1,0 +1,37 @@
+-- Performance indexes for all com_debel tables (5.5.0).
+-- Existing primary/unique keys are retained; these are additional lookup/filter indexes.
+ALTER TABLE `#__debel_config` ADD INDEX `idx_source` (`source`);
+ALTER TABLE `#__debel_config` ADD INDEX `idx_modified_on` (`modified_on`);
+ALTER TABLE `#__debel_debel` ADD INDEX `idx_debel_admin` (`debel_admin`);
+ALTER TABLE `#__debel_debel` ADD INDEX `idx_modified_by` (`modified_by`);
+ALTER TABLE `#__debel_catrate` ADD INDEX `idx_modified_by` (`modified_by`);
+ALTER TABLE `#__debel_catrate` ADD INDEX `idx_modified_on` (`modified_on`);
+ALTER TABLE `#__debel_financial_transactions` ADD INDEX `idx_user_created` (`user_id`, `created`);
+ALTER TABLE `#__debel_financial_transactions` ADD INDEX `idx_status_created` (`status`, `created`);
+ALTER TABLE `#__debel_financial_transactions` ADD INDEX `idx_gateway_reference` (`gateway`, `gateway_reference`);
+ALTER TABLE `#__debel_financial_transactions` ADD INDEX `idx_parent` (`parent_id`);
+ALTER TABLE `#__debel_financial_balances` ADD INDEX `idx_currency` (`currency`);
+ALTER TABLE `#__debel_internal_transactions` ADD INDEX `idx_user_created` (`user_id`, `created`);
+ALTER TABLE `#__debel_internal_transactions` ADD INDEX `idx_status_created` (`status`, `created`);
+ALTER TABLE `#__debel_internal_transactions` ADD INDEX `idx_provider_reference` (`provider`, `reference`);
+ALTER TABLE `#__debel_internal_transactions` ADD INDEX `idx_related` (`related_id`);
+ALTER TABLE `#__debel_virtual_cards` ADD INDEX `idx_user_status` (`user_id`, `status`);
+ALTER TABLE `#__debel_virtual_cards` ADD INDEX `idx_provider_card` (`provider`, `provider_card_id`);
+ALTER TABLE `#__debel_escrows` ADD INDEX `idx_buyer_status` (`buyer_id`, `status`);
+ALTER TABLE `#__debel_escrows` ADD INDEX `idx_seller_status` (`seller_id`, `status`);
+ALTER TABLE `#__debel_escrows` ADD INDEX `idx_external_reference` (`external_reference`);
+ALTER TABLE `#__debel_recurrings` ADD INDEX `idx_user_status` (`user_id`, `status`);
+ALTER TABLE `#__debel_recurrings` ADD INDEX `idx_provider_subscription` (`provider`, `external_subscription_id`);
+ALTER TABLE `#__debel_recurrings` ADD INDEX `idx_status_due` (`status`, `next_due`);
+ALTER TABLE `#__debel_payment_methods` ADD INDEX `idx_user_status` (`user_id`, `status`);
+ALTER TABLE `#__debel_payment_methods` ADD INDEX `idx_reviewed_by` (`reviewed_by`);
+ALTER TABLE `#__debel_email_templates` ADD INDEX `idx_enabled` (`enabled`);
+ALTER TABLE `#__debel_financial_settings` ADD INDEX `idx_group_key` (`setting_group`, `setting_key`);
+ALTER TABLE `#__debel_financial_dashboard_daily` ADD INDEX `idx_currency_date` (`currency`, `report_date`);
+ALTER TABLE `#__debel_balance_ledger` ADD INDEX `idx_user_created` (`user_id`, `created`);
+ALTER TABLE `#__debel_balance_ledger` ADD INDEX `idx_transaction` (`transaction_scope`, `transaction_id`);
+ALTER TABLE `#__debel_financial_email_log` ADD INDEX `idx_user_created` (`user_id`, `created`);
+ALTER TABLE `#__debel_financial_email_log` ADD INDEX `idx_status_created` (`status`, `created`);
+ALTER TABLE `#__debel_financial_email_log` ADD INDEX `idx_provider_message` (`provider_message_id`);
+ALTER TABLE `#__debel_identity_verifications` ADD INDEX `idx_user_created` (`user_id`, `created`);
+ALTER TABLE `#__debel_identity_verifications` ADD INDEX `idx_reference` (`reference`);

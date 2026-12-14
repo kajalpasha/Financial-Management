@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="filter">
+        <field
+			name="search"
+			type="text"
+			description="COM_DEBEL_SEARCH_FILTER_SUBMIT"
+			label="COM_DEBEL_FILTER_SEARCH_DESC"
+			class="js-stools-search-string"
+		/>
+    </fields>
+
+    <fields name="list">
+        <field
+			name="fullordering"
+			type="list"
+			label="COM_DEBEL_LIST_FULL_ORDERING"
+			description="COM_DEBEL_LIST_FULL_ORDERING_DESC"
+			onchange="this.form.submit();"
+			default="a.id DESC"
+        >
+			<option value="">JGLOBAL_SORT_BY</option>
+			<option value="a.id ASC">COM_DEBEL_ID_ASC</option>
+			<option value="a.id DESC">COM_DEBEL_ID_DESC</option>
+			<option value="a.source ASC">COM_DEBEL_SOURCE_ASC</option>
+			<option value="a.source DESC">COM_DEBEL_SOURCE_DESC</option>
+			<option value="a.profit ASC">COM_DEBEL_PROFIT_ASC</option>
+			<option value="a.profit DESC">COM_DEBEL_PROFIT_DESC</option>
+        </field>
+
+       <field
+			name="limit"
+			type="limitbox"
+			label="COM_DEBEL_LIST_LIMIT"
+			description="COM_DEBEL_LIST_LIMIT_DESC"
+			class="input-mini"
+			default="25"
+			onchange="this.form.submit();"
+        />
+    </fields>
+</form>

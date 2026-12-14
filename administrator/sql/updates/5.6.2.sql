@@ -1,0 +1,1 @@
+-- DEBEL 5.6.2: no database schema change required; payout methods use the existing payment_methods table.
