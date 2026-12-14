@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fields name="params">
+
+		<!-- SecurePay API configuration -->
+		<fieldset name="securepay" label="SecurePay">
+
+			<field
+				name="securepay_environment"
+				type="list"
+				default="sandbox"
+				label="SecurePay Environment"
+				description="Select Sandbox for testing or Production for live payments."
+			>
+				<option value="sandbox">Sandbox</option>
+				<option value="production">Production</option>
+			</field>
+
+			<field
+				name="securepay_uid"
+				type="text"
+				default=""
+				filter="string"
+				label="SecurePay API UID"
+				description="Enter your SecurePay merchant API UID."
+			/>
+
+			<field
+				name="securepay_auth_token"
+				type="password"
+				default=""
+				filter="raw"
+				autocomplete="new-password"
+				label="SecurePay Auth Token"
+				description="Enter your SecurePay authentication token."
+			/>
+
+			<field
+				name="securepay_checksum_token"
+				type="password"
+				default=""
+				filter="raw"
+				autocomplete="new-password"
+				label="SecurePay Checksum Token"
+				description="Enter your SecurePay checksum secret."
+			/>
+
+		</fieldset>
+
+		<fieldset
+			name="permissions"
+			description="JCONFIG_PERMISSIONS_DESC"
+			label="JCONFIG_PERMISSIONS_LABEL"
+		>
+			<field
+				name="rules"
+				type="rules"
+				component="com_debel"
+				class="inputbox"
+				filter="rules"
+				validate="rules"
+				label="JCONFIG_PERMISSIONS_LABEL"
+				section="component"
+			/>
+		</fieldset>
+
+		<fieldset name="component">
+
+			<field
+				name="save_history"
+				type="radio"
+				default="0"
+				label="JGLOBAL_SAVE_HISTORY_OPTIONS_LABEL"
+				description="JGLOBAL_SAVE_HISTORY_OPTIONS_DESC"
+				layout="joomla.form.field.radio.switcher"
+			>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+			<field
+				name="history_limit"
+				type="text"
+				filter="integer"
+				label="JGLOBAL_HISTORY_LIMIT_OPTIONS_LABEL"
+				description="JGLOBAL_HISTORY_LIMIT_OPTIONS_DESC"
+				default="5"
+			/>
+
+			<field
+				name="sef_ids"
+				type="radio"
+				layout="joomla.form.field.radio.switcher"
+				default="0"
+				label="JGLOBAL_SEF_NOIDS_LABEL"
+				description="JGLOBAL_SEF_NOIDS_DESC"
+				filter="integer"
+			>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+
+		</fieldset>
+	
+	</fields>
+</config>
