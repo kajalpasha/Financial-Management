@@ -1,0 +1,13 @@
+Installation order
+1. Back up the Joomla site and database.
+2. Install/update com_debel 5.4.0.
+3. Install plg_system_debelxendit.zip and enable it only after server constants are configured.
+4. Install plg_system_debelliquidtrust.zip. It remains a disabled connector boundary until LiquidTrust supplies the partner API contract.
+5. Configure the Xendit webhook URL in the Xendit dashboard as:
+   https://YOUR-HOST/index.php?option=com_debel&task=debelxendit.webhook
+6. Set server-side constants:
+   DEBEL_XENDIT_SECRET_KEY
+   DEBEL_XENDIT_WEBHOOK_TOKEN
+7. Test with Xendit test-mode credentials and a permitted channel/country/currency. Do not switch to live until merchant onboarding, legal/compliance review, webhook verification, reconciliation and full sandbox test cases are complete.
+
+Note: The current Xendit adapter exposes createPayment() as a service method. The site's actual deposit/checkout form must call it using server-validated amounts and an approved channel configuration. The package does not pretend to wire an unknown checkout UI automatically.

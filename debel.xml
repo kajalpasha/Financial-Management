@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" version="4.0" method="upgrade">
+    <name>com_debel</name>
+    <creationDate>2024-10-15</creationDate>
+    <copyright>2024 Nasim Kajal</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <author>Nasim Kajal</author>
+    <authorEmail>nasimkajal@gmail.com</authorEmail>
+    <authorUrl>mailto:nasimkajal@gmail.com</authorUrl>
+    <version>5.6.0</version>
+    <description></description>
+    <namespace path="src">Debel\Component\Debel</namespace>    
+    
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates</schemapath>
+        </schemas>
+    </update>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <files folder="site">
+        <folder>src</folder>        
+        <folder>tmpl</folder>
+    </files>
+    <media destination="com_debel" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+        <filename>joomla.asset.json</filename>
+    </media>
+    <languages folder="site/languages">        
+		<language tag="en-GB">en-GB/com_debel.ini</language>
+    </languages>
+    <administration>
+        <menu>COM_DEBEL_FINANCIAL</menu>
+        <submenu>
+            <menu link="option=com_debel&amp;view=financialdashboard" view="financialdashboard">COM_DEBEL_FINANCIAL_DASHBOARD</menu>
+            <menu link="option=com_debel&amp;view=externaltransactions" view="externaltransactions">COM_DEBEL_FINANCIAL_EXTERNAL_TRANSACTIONS</menu>
+            <menu link="option=com_debel&amp;view=refundrequests" view="refundrequests">Refund Requests</menu>
+            <menu link="option=com_debel&amp;view=internaltransactions" view="internaltransactions">COM_DEBEL_FINANCIAL_INTERNAL_TRANSACTIONS</menu>
+            <menu link="option=com_debel&amp;view=virtualcards" view="virtualcards">COM_DEBEL_FINANCIAL_VIRTUAL_CARDS</menu>
+            <menu link="option=com_debel&amp;view=escrows" view="escrows">COM_DEBEL_FINANCIAL_ESCROWS</menu>
+            <menu link="option=com_debel&amp;view=recurrings" view="recurrings">COM_DEBEL_FINANCIAL_RECURRINGS</menu>
+            <menu link="option=com_debel&amp;view=paymentmethods" view="paymentmethods">COM_DEBEL_FINANCIAL_PAYMENT_METHODS</menu>
+            <menu link="option=com_debel&amp;view=emailcontents" view="emailcontents">COM_DEBEL_FINANCIAL_EMAIL_CONTENT</menu>
+            <menu link="option=com_debel&amp;view=financialsettings" view="financialsettings">COM_DEBEL_FINANCIAL_SETTINGS</menu>
+            <menu link="option=com_debel&amp;view=configs" view="configs" alt="Debel/Configs">COM_DEBEL_TITLE_CONFIGS</menu>
+            <menu link="option=com_debel&amp;view=catrates" view="catrates" alt="Debel/Catrates">COM_DEBEL_TITLE_CATRATES</menu>
+        </submenu>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>assets</folder>
+            <folder>forms</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+            <folder>services</folder>
+            <folder>presets</folder>
+            <folder>sql</folder>
+        </files>
+        <languages folder="administrator/languages">            
+			<language tag="en-GB">en-GB/com_debel.ini</language>
+			<language tag="en-GB">en-GB/com_debel.sys.ini</language>
+        </languages>
+    </administration>
+    <config>
+		<fields name="params">
+			<!-- SecurePay API configuration -->
+			<fieldset name="securepay" label="SecurePay">
+
+				<field
+					name="securepay_environment"
+					type="list"
+					default="sandbox"
+					label="SecurePay Environment"
+					description="Select Sandbox for testing or Production for live payments."
+				>
+					<option value="sandbox">Sandbox</option>
+					<option value="production">Production</option>
+				</field>
+
+				<field
+					name="securepay_uid"
+					type="text"
+					default=""
+					filter="string"
+					label="SecurePay API UID"
+					description="Enter your SecurePay merchant API UID."
+				/>
+
+				<field
+					name="securepay_auth_token"
+					type="password"
+					default=""
+					filter="raw"
+					autocomplete="new-password"
+					label="SecurePay Auth Token"
+					description="Enter your SecurePay authentication token."
+				/>
+
+				<field
+					name="securepay_checksum_token"
+					type="password"
+					default=""
+					filter="raw"
+					autocomplete="new-password"
+					label="SecurePay Checksum Token"
+					description="Enter your SecurePay checksum secret."
+				/>
+
+			</fieldset>
+
+			<fieldset
+				name="permissions"
+				description="JCONFIG_PERMISSIONS_DESC"
+				label="JCONFIG_PERMISSIONS_LABEL"
+			>
+				<field
+					name="rules"
+					type="rules"
+					component="com_debel"
+					class="inputbox"
+					filter="rules"
+					validate="rules"
+					label="JCONFIG_PERMISSIONS_LABEL"
+					section="component"
+				/>
+			</fieldset>
+
+			<fieldset name="component">
+
+				<field
+					name="save_history"
+					type="radio"
+					default="0"
+					label="JGLOBAL_SAVE_HISTORY_OPTIONS_LABEL"
+					description="JGLOBAL_SAVE_HISTORY_OPTIONS_DESC"
+					layout="joomla.form.field.radio.switcher"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="history_limit"
+					type="text"
+					filter="integer"
+					label="JGLOBAL_HISTORY_LIMIT_OPTIONS_LABEL"
+					description="JGLOBAL_HISTORY_LIMIT_OPTIONS_DESC"
+					default="5"
+				/>
+
+				<field
+					name="sef_ids"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					label="JGLOBAL_SEF_NOIDS_LABEL"
+					description="JGLOBAL_SEF_NOIDS_DESC"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+			</fieldset>
+		</fields>
+    </config>
+    <plugins>
+    </plugins>
+</extension>

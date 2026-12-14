@@ -1,0 +1,33 @@
+com_debel 5.4.0 - Xendit and LiquidTrust connector phase
+
+EXCLUDED IN THIS BUILD
+- Airwallex is disabled and excluded.
+- Didit is not included; it remains in the separate component the customer plans to integrate later.
+
+
+XENDIT
+- Adds Xendit Payments API v3 payment-request adapter using Basic authentication and api-version 2024-11-11.
+- Supports merchant-selected country, currency, channel_code and channel_properties.
+- Creates pending local transactions and stores the provider response.
+- Verifies the Xendit x-callback-token webhook header, checks local reference/amount/currency, ignores non-terminal events, and credits the existing wallet ledger once for a successful terminal payment.
+- Sends the configured payment.succeeded/payment.failed email template after the transaction commit.
+- The plugin webhook URL is: https://YOUR-HOST/index.php?option=com_debel&task=debelxendit.webhook
+- Server constants required in Joomla configuration/bootstrap (never commit these):
+  DEBEL_XENDIT_SECRET_KEY
+  DEBEL_XENDIT_WEBHOOK_TOKEN
+- Configure the channel_code and channel_properties for the selected country/payment method. Xendit channel requirements differ by payment method. Never collect/store raw card data in this component.
+
+LIQUIDTRUST
+- Adds an installable Joomla system connector shell and a component service boundary.
+- Live API calls and webhook state changes are intentionally disabled. Public LiquidTrust materials describe API/white-label/partner integration, but the actual API specification is sales/partner-gated and no public OpenAPI, endpoint contract, auth scheme, webhook signature or sandbox guide is available.
+- Do not invent endpoints or mark escrow funded/released locally. Obtain the LiquidTrust partner API pack and sandbox first. Then implement create Protected Pay, accept/fund, milestone update, release request/approval, dispute/refund, status query, webhook verification and reconciliation against the actual contract.
+- Public product information: https://www.liquidtrust.io/for-platform-partners
+- Server constants reserved after partner onboarding:
+  DEBEL_LIQUIDTRUST_PARTNER_ID
+  DEBEL_LIQUIDTRUST_API_CONTRACT_VERSION
+
+IMPORTANT
+- No live payment/escrow has been tested. This package is code-level integration, not certification or production approval.
+- Xendit country, currency, channel and channel properties must be enabled for the merchant's Xendit account. Test with Xendit sandbox credentials first.
+- The component currently exposes a webhook service. Checkout UI still needs to call Xendit::createPayment() from the site's intended deposit flow and render the returned actions (redirect or present-to-customer) appropriately.
+- API keys and webhook tokens must be stored outside the source tree, preferably in environment/config secrets.

@@ -1,0 +1,46 @@
+DEBEL 5.6.0 - Frontend financial views
+=====================================
+
+Included frontend menu item views:
+- Add Money: SecurePay FPX deposit form, MYR balance and deposit history.
+- Virtual Card Application: submit an application and track its review status.
+- Refund Request: request a refund for eligible successful internal charge/purchase records.
+- Withdrawal Payment Methods: add local bank, mobile financial, or PayPal destinations; new entries are pending administrator approval and appear in Administrator > DEBEL > Payment Methods.
+
+Menu setup:
+1. Install/upgrade this component package.
+2. In Joomla Administrator > Menus, create a menu item.
+3. Select Component > DEBEL and choose Add Money, Virtual Card Application, Refund Request, or Withdrawal Payment Methods.
+4. Create a separate menu item for each page and set its access level as required.
+
+SecurePay:
+- Existing SecurePay server integration is reused.
+- Configure DEBEL_SECUREPAY_UID, DEBEL_SECUREPAY_AUTH_TOKEN,
+  DEBEL_SECUREPAY_CHECKSUM_TOKEN and DEBEL_SECUREPAY_ENV in a protected
+  server-side bootstrap. Do not add credentials to this package or frontend fields.
+- The callback remains index.php?option=com_debel&task=securepay.callback.
+- A balance is credited only after the existing service verifies the signed callback.
+- SecurePay's merchant account and checkout response/redirect URL must be tested in sandbox.
+
+Virtual cards:
+- Applications are stored as pending records in #__debel_virtual_cards.
+- Existing Administrator > DEBEL > Virtual Cards editor is used to approve/reject
+  and add administrator notes. Applicant email notifications use the existing
+  card.application.received / approved / rejected email templates when enabled.
+- Approval does not issue a card; provider issuance remains a separate integration.
+
+Refunds:
+- A new #__debel_refund_requests table is installed/migrated.
+- Only successful/completed internal transaction types charge and purchase are listed.
+- A unique key permits one request per internal transaction.
+- Administrator > DEBEL > Refund Requests provides approve/reject and Process refund.
+- Process refund credits the original amount to the user's DEBEL wallet using the
+  unique balance-ledger source key, inside a database transaction. It does not
+  reverse a payment at an external provider.
+
+Testing required:
+- Install on a staging site and confirm Joomla menu item discovery.
+- Test SecurePay with sandbox credentials and a real merchant sandbox account.
+- Test card application notifications and administrator review.
+- Test refund approval/rejection and verify duplicate processing cannot create
+  a second wallet credit.

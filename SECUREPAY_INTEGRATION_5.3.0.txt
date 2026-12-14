@@ -1,0 +1,62 @@
+SecurePay Malaysia integration - com_debel 5.3.0
+=================================================
+
+Implemented provider
+--------------------
+- SecurePay Malaysia API v1 (the provider's documented production API).
+- Sandbox is the default. Production is enabled only by an explicit server constant.
+- FPX payment creation with the documented HMAC-SHA256 request checksum.
+- Server-to-server callback endpoint: index.php?option=com_debel&task=securepay.callback
+- Callback HMAC verification using the callback payload's sorted fields and the configured checksum token.
+- Local transaction matching, amount/currency checks, and duplicate-safe wallet credit using the existing balance ledger's unique source key.
+- Success/failure email template dispatch after the balance transaction commits; email send result is logged.
+
+Server-side credential configuration
+------------------------------------
+Define these constants in a protected server-side PHP bootstrap loaded before Joomla starts
+(for example, a deployment-managed file included by the hosting environment). Do not put
+real credentials in source control, a public file, a frontend form, or a chat message.
+
+  define('DEBEL_SECUREPAY_ENV', 'sandbox'); // use 'production' only after sandbox acceptance
+  define('DEBEL_SECUREPAY_UID', 'YOUR_API_UID');
+  define('DEBEL_SECUREPAY_AUTH_TOKEN', 'YOUR_AUTH_TOKEN');
+  define('DEBEL_SECUREPAY_CHECKSUM_TOKEN', 'YOUR_CHECKSUM_TOKEN');
+
+The integration reads these constants server-side. If they are missing, payment creation
+and callback verification fail closed. Sandbox base URL:
+https://sandbox.securepay.my/api/v1
+Production base URL:
+https://securepay.my/api/v1
+
+Payment creation API
+--------------------
+Call Debel\\Component\\Debel\\Site\\Service\\SecurePay::createPayment() from the
+site checkout flow with the authenticated Joomla user ID, amount, buyer details, product
+description, callback URL and redirect URL. It creates a pending local transaction before
+calling SecurePay and returns the decoded provider response plus the local order_number.
+The caller must handle the provider response format and redirect the customer to the
+provider's payment page. This package does not yet bind a specific JoomBri/EventBooking/
+OS Membership checkout event to this method.
+
+Callback
+--------
+Configure this URL in the SecurePay payment request:
+https://YOUR-SITE/index.php?option=com_debel&task=securepay.callback
+The callback is POST-only and is not protected by Joomla's browser CSRF token; it is
+protected by SecurePay's HMAC checksum and UID check. Do not treat the browser redirect as
+proof of payment. Only a verified server callback can change status or credit the balance.
+
+Important implementation notes
+-------------------------------
+- The current integration supports MYR deposits through SecurePay's v1 FPX endpoint.
+- The callback's transaction_amount must match the local amount. The wallet receives
+  transaction_amount_received (net funds) when supplied by SecurePay.
+- Duplicate callbacks cannot credit twice because the transaction is locked and the
+  ledger has a unique (transaction_scope, transaction_id, entry_type) key.
+- Test against SecurePay sandbox before using production credentials.
+- A live merchant-account test is still required. Do not enable production until callback
+  signing, provider response/redirect behavior, email delivery, and settlement reconciliation
+  have been tested end-to-end.
+- Xendit, Airwallex, Didit, LiquidTrust, JoomBri, EventBooking and OS Membership adapters
+  are not included in this release; their account-specific docs/checkout contracts are still
+  needed before implementing and testing those connections.
