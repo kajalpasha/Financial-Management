@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+  <name>PLG_SYSTEM_DEBELXENDIT</name>
+  <version>1.0.0</version>
+  <description>Xendit webhook bridge for com_debel financial transactions.</description>
+  <namespace path="src">Joomla\Plugin\System\Debelxendit</namespace>
+  <files>
+    <folder plugin="debelxendit">services</folder>
+    <folder>src</folder>
+  </files>
+  <languages>
+    <language tag="en-GB">language/en-GB/plg_system_debelxendit.ini</language>
+  </languages>
+  <config>
+    <fields name="params"><fieldset name="basic">
+      <field name="enabled_note" type="note" label="Xendit webhook URL" description="Set the Xendit webhook URL to https://YOUR-HOST/index.php?option=com_debel&amp;task=debelxendit.webhook. Keep the plugin enabled only when com_debel and server credentials are configured." />
+    </fieldset></fields>
+  </config>
+</extension>

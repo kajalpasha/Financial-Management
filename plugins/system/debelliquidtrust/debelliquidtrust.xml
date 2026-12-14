@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+  <name>PLG_SYSTEM_DEBELLIQUIDTRUST</name>
+  <version>1.0.0</version>
+  <description>LiquidTrust escrow connector boundary for com_debel. Live API operations remain disabled pending private partner documentation.</description>
+  <namespace path="src">Joomla\Plugin\System\Debelliquidtrust</namespace>
+  <files>
+    <folder plugin="debelliquidtrust">services</folder>
+    <folder>src</folder>
+  </files>
+  <languages>
+    <language tag="en-GB">language/en-GB/plg_system_debelliquidtrust.ini</language>
+  </languages>
+  <config>
+    <fields name="params"><fieldset name="basic">
+      <field name="integration_status" type="note" label="Integration status" description="Disabled by design. LiquidTrust provides API access through partner onboarding; configure the actual endpoints, authentication, signatures, escrow events and sandbox only after receiving the private technical contract." />
+      <field name="partner_portal_url" type="url" label="Partner portal URL" description="Optional URL for your LiquidTrust partner portal. This is not an API endpoint." />
+    </fieldset></fields>
+  </config>
+</extension>
