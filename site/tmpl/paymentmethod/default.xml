@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="Withdrawal Payment Methods">
+		<message><![CDATA[Add and manage payment destinations for DEBEL balance withdrawals. New methods require administrator approval.]]></message>
+	</layout>
+</metadata>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="Refund Request">
+		<message><![CDATA[Request a refund for eligible DEBEL internal purchases]]></message>
+	</layout>
+</metadata>
